@@ -1,0 +1,10 @@
+---
+namespace: agendador-frontend
+replicas:
+- name: agendador-frontend
+  count: 2
+images:
+- name: 146870905575.dkr.ecr.sa-east-1.amazonaws.com/cesarfreire/agendador-frontend
+  newTag: v0.1.4
+resources:
+- ../../../agendador-frontend-base-app
