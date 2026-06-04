@@ -16,7 +16,15 @@ spec:
       containers:
       - name: agendador-backend
         image: 146870905575.dkr.ecr.sa-east-1.amazonaws.com/cesarfreire/agendador-backend
-        ports:
+        env:
+        - name: DB_DRIVER
+          value: postgres
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: postgresql-db-secret
+              key: DATABASE_URL
+        ports:  
         - name: http
           containerPort: 8080
         livenessProbe:
